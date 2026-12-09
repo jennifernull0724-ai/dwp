@@ -1,0 +1,115 @@
+Implement this updated B&P JobDesk workflow in the existing GitHub repository. This is the complete replacement specification. Inspect the current pages, API, database, and permissions first. Edit the app in place, reuse what works, run it, and verify the complete workflow.
+
+1. KEEP DEMO MODE WITH SEPARATE LOGINS AND EMPTY RECORDS
+
+Keep the B&P sign-in screen and separate demo accounts for Admin, Accounting, Account Manager, White Hat, and Employee. Provide two distinct Employee accounts for testing privacy. Each session must use the signed-in account’s own permissions. Keep demo accounts and any sign-in shortcuts isolated from production.
+
+Start the demo with empty job requests, jobs, customer records, rate sheets, Daily Work Reports, expenses, documents, approvals, and invoices. Keep the demo login accounts and configured dropdown options. Remove preloaded mock records and made-up dashboard counts. Preserve records anyone entered themselves. Remove old demo seeds only if they can be reliably identified.
+
+Let me enter records through the actual screens, sign out, and sign in under another role to continue using those same saved records. Use a separate test database for temporary verification data. Leave the demo I open free of preloaded test records.
+
+2. BUILD THE ROLE HOME PAGES AND ENFORCE ACCESS
+
+Admin — People & Access
+- Manage individual accounts, roles, and active status. Give Admin broad operational access as agreed. Viewing rates, pricing terms, or priced invoice details requires Accounting access, including for an Admin.
+
+Accounting — Work Queue
+- Provide Job Requests, Open Jobs, Closed Jobs, Invoices, and Rate Sheets.
+- Anyone with Accounting access can assign job numbers and pricing, review signed reports and documents, close jobs, prepare invoices, route them for approval, and send approved invoices when Sage is enabled.
+- Show real counts for items that need attention. On desktop, open the chosen request, job, or invoice beside the list where practical.
+
+Account Manager and White Hat — My Jobs & Requests
+- Give both titles the same page and permissions.
+- Put Request a Job Number, Create Daily Work Report, and Add Expense or Document at the top.
+- Show their own requests and job numbers created from those requests. On those jobs, show all submitted DWRs and supporting documents, regardless of who submitted them.
+- Let them help an employee enter a report. Record who entered it and whose work it documents. Helping with one report does not grant access to other employees’ paperwork on that job.
+- Show an Approvals area for approvals routed to them.
+
+Employee — My Open Jobs
+- Make My Open Jobs the main screen, with a prominent Create Daily Work Report button. Show only jobs already linked to that employee.
+- In Create Daily Work Report, let the employee select the open job number they were given. For a first-time job, let them enter the exact number in the picker, then select the matching open job. Do not expose a browsable list of unrelated jobs.
+- Saving the first DWR draft under that number links the job to the employee immediately. No individual assignment is required.
+- When Accounting closes the job, move it to My Job History. Keep it visible there even if the employee worked only one day.
+- Employees can open only their own reports, expenses, and documents. Provide Add Expense or Document for open jobs and show Approvals when Accounting assigns one.
+
+Enforce these access rules on the server and for data queries, direct links, exports, and attachment downloads.
+
+3. REQUEST A JOB NUMBER
+
+The Account Manager or White Hat submits this form:
+- Customer: Company, Contact Name, Phone, Email.
+- Date of Work.
+- Job Location.
+- Scope of Work.
+- White Hat: Name. This identifies the White Hat on the request and does not assign employee access.
+- Requested Pricing Method: Rate Sheet, T&M, or Bid.
+- Work Type: ER or Non-ER (Scheduled Work).
+- Office Location: Walls, Birmingham, Nashville, Jacksonville, Port Allen, or Other. Other opens a required text field.
+
+Submit Request sends it to Accounting’s Job Requests queue. Accounting can use Request More Information and enter a note. The requester updates and resubmits the same request. Retain its number and history.
+
+4. ACCOUNTING ASSIGNS THE JOB NUMBER AND PRICING
+
+Show the submitted request and the assignment fields on one screen. Carry forward the request details. Accounting enters the official job number and selects the final pricing method: Class I Rate Sheet, Published Rates, Time & Materials, Won Bid, Daily Rate, or Other.
+
+If a rate sheet applies, Accounting selects the specific approved sheet during assignment. For a bid, daily rate, or other agreed terms, capture the applicable amount and terms. Keep the requested method visible separately from the approved method. Flag unclear billing terms for Accounting review.
+
+Assign Job Number creates one open job tied to the original request. It appears on the requester’s page and becomes available for employees who select the exact open job number they were given. Repeated clicks and retries must not create duplicate jobs.
+
+5. ACCOUNTING IMPORTS, ADDS, AND EDITS RATE SHEETS
+
+Add Import Rate Sheet and Add Rate Sheet buttons, plus Edit on each existing sheet.
+- Import Excel or CSV. Preview the imported lines and let Accounting fix missing or mismatched fields before saving.
+- Support manual entry and editing, including changes to imported line items.
+- Store sheet name, customer or Published Rates designation, effective date, and line items with description, unit of measure, rate, and item code when available.
+- When a sheet already in use changes, save a new effective-dated version so earlier work retains its applicable pricing.
+- Only Accounting can open, maintain, or retrieve rate sheets and pricing.
+
+6. EMPLOYEES CREATE AND SIGN DAILY WORK REPORTS
+
+Use one phone-friendly form. After job selection, populate the job number, customer, location, and customer PO if available. Capture the work date and Daily Scope of Work.
+
+Include these sections:
+- Equipment: unit number, description, make/model, mileage when applicable, start/end time, meal time when applicable, total hours, billable hours, and operator name.
+- Labor: employee name, classification, start/end time, meal time when applicable, total hours, billable hours, and comments. Record equipment and operator labor as separate entries.
+- Mobilization / Demobilization: Mob or Demob, transportation or equipment description, start/end time, mileage or hours, and comments.
+- Materials Supplied: description, quantity, and unit.
+- Expenses: Per Diem, Equipment Rental, Fuel, Materials / Supplies, Lodging, Meals, Tolls / Parking, Disposal Fees, and Other. Record employee and eligible days for per diem. Record vendor, description, and amount where applicable.
+- Supporting Documents: take a photo, select an existing image, or upload a PDF. Allow multiple receipts, vendor invoices, rental tickets, delivery tickets, and other documents. Tie them to the job and report or expense as applicable. Support Receipt Pending.
+- Sign-Off: require both the B&P employee signature and the railroad employee signature on every report. Capture printed name and date for both, plus the railroad employee’s phone number.
+
+Allow a draft while either signature is pending. Enforce both signatures on submission. Once submitted, the employee cannot change the signed report. While the job is open, the employee can add expenses and documents as separate job records and link them to the report without changing what was signed.
+
+7. ACCOUNTING CLOSES THE JOB BEFORE INVOICING
+
+A job stays open until Accounting closes it. While open, employees can submit DWRs and add expenses or supporting documents. Accounting can review those records and see missing documentation.
+
+Closing the job removes it from the picker for new employee entries. Retain the same job number and all signed reports, expenses, documents, approval history, and invoices under Closed Jobs. Keep records visible according to each role’s access. Employees retain their own paperwork in My Job History.
+
+Accounting can create an invoice draft only after the job is closed. Flag unresolved documentation. Do not assume whether a missing receipt must block closeout until B&P confirms that policy.
+
+8. ACCOUNTING ROUTES THE INVOICE DRAFT FOR APPROVAL
+
+Accounting builds the draft from the closed job’s signed reports and eligible charges. Show the supporting report and documents behind each charge. Preserve safeguards for billable units, applicable rates, and duplicate charges.
+
+Add Send for Approval. Default to the Account Manager or White Hat who requested the job number. Let Accounting add another employee as an approver.
+
+The approver sees the FINAL INVOICE TOTAL, scope, quantities, signed DWRs, and relevant supporting documents for that approval. Keep rate sheets, unit rates, and detailed pricing terms visible only to Accounting. The approval view must not grant broader access to the job or pricing data.
+
+One approval is enough. Either named approver can approve. Record who approved, when, and which draft version. Clear the other pending approval and move the draft to Ready to Send. Allow an approver to return it with a note. If Accounting revises an approved invoice, require approval of the revised version before sending.
+
+Only Accounting sends approved invoices to Sage Intacct. Keep live Sage Intacct disabled in the demo. Leave approved demo invoices in Ready to Send with a clear demo status. Do not create a fake Sage confirmation. When the live integration is enabled later, store the confirmed Sage reference under that job and prevent retries from creating a duplicate invoice.
+
+9. VERIFY THE COMPLETE FLOW
+
+Use temporary records in an isolated test database and test the actual screens:
+- An Account Manager or White Hat submits a request, Accounting asks for more information, and the same request is updated and resubmitted.
+- Accounting imports a rate sheet, manually edits it, and selects it while assigning the job number.
+- Two employees select the same open job using the number they were given. Each job link appears when the employee first saves a draft. Each employee sees only their own paperwork.
+- A DWR requires both signatures. The employee can add a receipt afterward while the job is open without editing the signed report.
+- Accounting closes the job. The full record remains available, and invoicing becomes available only after closeout.
+- Two approvers can see the final total and supporting documents without seeing rate sheets or unit rates. One approval clears the second pending action.
+- The approved draft reaches Ready to Send without attempting a live Sage transfer.
+- The demo I open has working role logins and empty business records so I can run the entire flow myself.
+
+Implement the changes and report what actually passed, how to open each demo role, and what remains unverified. Show the role home pages and key workflow screens in the running app.

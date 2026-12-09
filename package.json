@@ -1,0 +1,47 @@
+{
+  "name": "bp-daily-work-report",
+  "version": "1.0.0",
+  "description": "B&P Enterprises Job Operations",
+  "scripts": {
+    "dev": "concurrently -n api,web -c red,gray \"tsx watch server/index.ts\" \"vite --host\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "NODE_ENV=production tsx server/index.ts",
+    "start:demo": "npm run build && tsx server/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jennifernull0724-ai/dwp.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/jennifernull0724-ai/dwp/issues"
+  },
+  "homepage": "https://github.com/jennifernull0724-ai/dwp#readme",
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/static": "^11.0.0",
+    "@fluentui/react-components": "^9.75.3",
+    "@fluentui/react-icons": "^2.0.347",
+    "fastify": "^5.12.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "read-excel-file": "^9.3.25"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "playwright": "^1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
